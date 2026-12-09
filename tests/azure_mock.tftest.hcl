@@ -40,7 +40,7 @@ run "federated_subject_must_match_service_account" {
   }
 }
 
-  run "shopping_deployment_must_reference_existing_secret_provider_class" {
+run "shopping_deployment_must_reference_existing_secret_provider_class" {
   command = plan
 
   variables {
@@ -54,8 +54,8 @@ run "federated_subject_must_match_service_account" {
     error_message = "FailedMount: SecretProviderClass not found. The pod references a SecretProviderClass that does not exist, so the CSI driver cannot mount the Key Vault secret and the pod will stay in ContainerCreating."
   }
 
-  }
-  run "pod_cidr_must_not_overlap_private_endpoint_subnet" {
+}
+run "pod_cidr_must_not_overlap_private_endpoint_subnet" {
   command = plan
 
   variables {
@@ -68,10 +68,10 @@ run "federated_subject_must_match_service_account" {
     condition     = var.aks_pod_cidr != var.private_endpoint_subnet_prefix
     error_message = "AKS pod CIDR ${var.aks_pod_cidr} overlaps with the Key Vault private endpoint subnet ${var.private_endpoint_subnet_prefix}. The private endpoint IP falls inside the pod range, so the node keeps the traffic inside the cluster and requests to Key Vault will time out."
   }
-  }
+}
 
-  
-  run "service_selectors_must_match_their_pod_labels" {
+
+run "service_selectors_must_match_their_pod_labels" {
   command = plan
 
   variables {

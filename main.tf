@@ -298,13 +298,13 @@ resource "azurerm_private_dns_zone_virtual_network_link" "key_vault_app_spoke" {
   registration_enabled  = false
 }
 
- resource "azurerm_private_dns_zone_virtual_network_link" "key_vault_hub" {
+resource "azurerm_private_dns_zone_virtual_network_link" "key_vault_hub" {
   name                  = "link-keyvault-hub"
-  resource_group_name   = azurerm_resource_group.main.name 
+  resource_group_name   = azurerm_resource_group.main.name
   private_dns_zone_name = azurerm_private_dns_zone.key_vault.name
   virtual_network_id    = azurerm_virtual_network.hub.id
   registration_enabled  = false
-} 
+}
 
 
 
@@ -517,7 +517,7 @@ resource "kubernetes_deployment_v1" "shopping_app" {
             read_only = true
 
             volume_attributes = {
-              secretProviderClass =  kubernetes_manifest.shopping_app_keyvault.manifest.metadata.name
+              secretProviderClass = kubernetes_manifest.shopping_app_keyvault.manifest.metadata.name
             }
           }
         }
@@ -793,7 +793,7 @@ resource "kubernetes_service_v1" "food_app" {
 
   spec {
     selector = {
-      app =  var.app_deployment_name
+      app = var.app_deployment_name
     }
 
     port {
