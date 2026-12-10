@@ -6,9 +6,8 @@ A Terraform-based Azure cloud security portfolio project that models a hub-and-s
 
 ## Architecture
 
-![Secure Azure Cloud Architecture — Food & Shopping](docs/architecture.png)
+![Secure Azure Cloud Architecture — Food & Shopping](./hub_spoke_architecture_v5.svg)
 
-The editable source diagram is available at [`docs/architecture.drawio`](docs/architecture.drawio).
 
 ## Design overview
 
